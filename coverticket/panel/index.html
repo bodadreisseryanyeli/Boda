@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoverTicket: demo del panel de administrador</title>
+<meta name="claude:search" content="Demo navegable del panel de administración de una boletería de eventos: resumen de ventas por evento, pagos verificados automáticamente con el banco y revisión manual de respaldo, lista de órdenes con filtros, eventos con zonas y precios, escáner de QR, usuarios y configuración de pagos. Fondo negro con amarillo y verde, apto para celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--brand:#fdcc05;--acc:#0bba77;--amb:#fbbf24;--ink:#0b0b0c;--panel:#141417;--line:#27272a;--mut:#a1a1aa;--dim:#71717a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:#f4f4f5;font:16px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.demo{background:var(--acc);color:#000;font-size:13px;font-weight:600;text-align:center;padding:6px 12px}
+header{border-bottom:1px solid var(--line);background:#0a0a0b;position:sticky;top:0;z-index:5}
+.hb{max-width:1280px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:18px;height:60px}
+.hb img{height:38px;display:block}.hb .pn{font-weight:700;color:var(--mut)}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:8px 12px;border-radius:10px;font-size:15px;color:#d4d4d8;display:flex;gap:6px;align-items:center}
+nav a.on{background:#1f1f23;color:#fff}
+.pill{background:var(--amb);color:#000;border-radius:99px;font-size:11px;font-weight:800;min-width:18px;height:18px;display:inline-grid;place-items:center;padding:0 5px}
+.who{color:var(--mut);font-size:15px;flex:none}
+main{max-width:1280px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:28px;margin:0 0 4px;line-height:1.15}h2{font-size:19px;margin:28px 0 12px}
+.sub{color:var(--mut);margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px}
+.bp{background:var(--brand);color:#000}.bok{background:var(--acc);color:#000}.bg{background:var(--panel);border:1px solid var(--line)}.bd{background:#dc2626;color:#fff}
+.badge{display:inline-flex;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.s-pending{background:#3f3f46}.s-sub{background:var(--amb);color:#000}.s-paid{background:#10b981;color:#000}.s-rej{background:#dc2626;color:#fff}.s-exp{background:#27272a;color:var(--mut)}
+.mut{color:var(--mut)}.dim{color:var(--dim)}.y{color:var(--brand)}.g{color:var(--acc)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:.04em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.kpis .card{padding:20px}.kpis .n{font-size:40px;font-weight:800;line-height:1.1;margin-top:4px}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.evs .card{padding:20px;display:block}.evs .card:hover,.kpis a.card:hover{border-color:var(--brand)}
+.bar{height:8px;background:#27272a;border-radius:99px;overflow:hidden;margin:16px 0 12px}.bar i{display:block;height:100%;background:var(--acc)}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:15px}.st small{display:block;font-size:12px;color:var(--dim)}
+.pays{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px}
+.pay{padding:24px}.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:18px 0}.kv small{display:block;font-size:13px;color:var(--dim)}
+.proof{width:180px;border-radius:12px;border:1px solid var(--line);display:block;background:#1b1b1f}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.filters>*{flex:1 1 180px}
+input,select,textarea{width:100%;background:#18181b;border:1px solid var(--line);border-radius:12px;color:#f4f4f5;padding:10px 13px;font:inherit;font-size:16px;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
+label{display:block;font-size:14px;font-weight:600;color:#d4d4d8;margin-bottom:6px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--mut);font-weight:500;border-bottom:1px solid var(--line);padding:10px 14px;white-space:nowrap}
+td{border-bottom:1px solid #1f1f23;padding:12px 14px;vertical-align:top}tr.cl{cursor:pointer}tr.cl:hover td{background:#18181b}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.form .w{grid-column:1/-1}
+.sec{padding:22px;margin-bottom:18px}.sec h2{margin:0 0 14px}
+.zr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid #1f1f23}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:20px;min-height:20px;accent-color:var(--brand)}
+.method{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #1f1f23}
+.sw{width:50px;height:30px;border-radius:99px;background:#3f3f46;border:0;position:relative;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--acc)}.sw.on::after{left:23px}
+.scan{max-width:520px;margin:0 auto;text-align:center}
+.cam{aspect-ratio:1;background:#000 radial-gradient(circle at 50% 50%,#1b1b1f,#000);border-radius:20px;border:1px solid var(--line);position:relative;display:grid;place-items:center}
+.cam::before{content:"";width:60%;aspect-ratio:1;border:3px solid var(--brand);border-radius:18px}
+.res{margin-top:16px;padding:18px;border-radius:16px;font-weight:700}
+.live{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 16px;border:1px solid #0e5d3f;background:#08251a;border-radius:14px;font-size:15px;font-weight:600}.live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:8px;box-shadow:0 0 0 3px rgba(11,186,119,.25)}
+.why{border:1px solid #6b5a06;background:#211c06;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+dialog{background:var(--panel);color:#f4f4f5;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(0,0,0,.7)}
+@media(max-width:700px){.hb .pn,.who{display:none}.st{grid-template-columns:repeat(2,minmax(0,1fr))}.zr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.zr>:first-child{grid-column:1/-1}
+ .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 14px;display:flow-root;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7em;color:var(--dim);font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo con datos de ejemplo: aquí nada cambia pagos ni entradas reales. <a href="../" style="text-decoration:underline">Volver al inicio</a></div>
+<header><div class="hb"><a href="#resumen"><img src="img/logo-header.png" alt="CoverTicket"></a><span class="pn">Panel</span><nav id="nav"></nav><span class="who">Administrador · Salir</span></div></header>
+<main id="app"></main>
+<dialog id="dlg"><h2 style="margin:0 0 8px" id="dt"></h2><p class="mut" id="dm" style="margin:0 0 16px"></p><textarea id="dr" rows="2" placeholder="Motivo (se le envía al comprador)" style="display:none;margin-bottom:14px"></textarea><div class="acts" style="justify-content:flex-end;margin:0"><button class="btn bg" id="dc">Cancelar</button><button class="btn" id="dok"></button></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+{
+const usd=n=>"USD "+n.toLocaleString("es-VE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const bs=n=>"Bs. "+n.toLocaleString("es-VE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2000)};
+const ST={pending:["Esperando pago","s-pending"],sub:["Pago por verificar","s-sub"],paid:["Pagada","s-paid"],rej:["Rechazada","s-rej"],exp:["Vencida","s-exp"]};
+const EV=[
+ {id:1,t:"Stand Up Comedy Tour",d:"sáb, 18 ene. 2027, 8:00 p. m.",venue:"Teatro de Ejemplo",city:"Maracaibo",status:"Publicado",queue:false,img:"img/poster-3.jpg",z:[["Platea",12,300,214],["Preferencial",20,120,96]],res:6,chk:0},
+ {id:2,t:"Festival de Ejemplo 2027",d:"mar, 2 feb. 2027, 8:00 p. m.",venue:"Estadio de Ejemplo",city:"Caracas",status:"Publicado",queue:true,img:"img/poster-1.jpg",z:[["General",25,4000,1872],["VIP",60,800,341],["Mesa Platinum (por persona)",120,120,48]],res:37,chk:0},
+ {id:3,t:"Noche Urbana",d:"mié, 17 feb. 2027, 9:00 p. m.",venue:"Terraza de Ejemplo",city:"Valencia",status:"Borrador",queue:false,img:"img/poster-2.jpg",z:[["General",15,600,0],["VIP",35,150,0]],res:0,chk:0}
+];
+const names=["María Pérez","José Rodríguez","Andrea Gómez","Luis Hernández","Valentina Díaz","Carlos Morales","Gabriela Rojas","Miguel Castillo","Daniela Torres","Ricardo Suárez","Paola Mendoza","Jesús Ramírez","Isabel Vargas","Alejandro Silva"];
+const banks=["Banesco","Mercantil","Provincial","Banco de Venezuela","Bancamiga","BNC"];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const cc=()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789",code=()=>{let s="";for(let i=0;i<8;i++){s+=cc()[Math.floor(rnd()*31)];if(i===3)s+="-"}return s};
+const ORD=[];
+const mk=(o)=>ORD.push(Object.assign({code:code(),phone:"+58414"+String(1e6+Math.floor(rnd()*8999999)),ci:"V"+(10e6+Math.floor(rnd()*19e6))},o));
+mk({name:"Andrea Gómez",ev:2,items:[[4,"General",25]],status:"sub",ref:"77120934",from:"Provincial - Andrea Gómez",amt:4545,when:"sáb, 19 dic. 2026, 10:02 p. m.",date:"19/12/2026 22:02",why:"El monto que recibió Bancamiga (Bs. 4.000,00) no coincide con el total de la orden (Bs. 4.545,00)."});
+mk({name:"Luis Hernández",ev:1,items:[[3,"Platea",12]],status:"sub",ref:"9918204",from:"BNC - Luis Hernández",amt:1636.2,when:"sáb, 19 dic. 2026, 10:06 p. m.",date:"19/12/2026 22:06",why:"La referencia todavía no aparece en Bancamiga después de 10 minutos (posible transferencia de otro banco en proceso)."});
+mk({code:"3JMU-NTXC",name:"María Pérez",ci:"V10772173",phone:"+584141234567",ev:2,items:[[2,"General",25],[1,"VIP",60]],status:"paid",auto:"9:44 p. m.",ref:"53233724",from:"Banesco - María Pérez",amt:5000,when:"sáb, 19 dic. 2026, 9:43 p. m.",date:"19/12/2026 21:43"});
+mk({name:"José Rodríguez",ev:1,items:[[2,"Preferencial",20]],status:"paid",auto:"9:51 p. m.",ref:"00418827",from:"Mercantil - José Rodríguez",amt:1818.4,when:"sáb, 19 dic. 2026, 9:51 p. m.",date:"19/12/2026 21:51"});
+for(let i=0;i<19;i++){const e=EV[i%3===2?0:1],z=e.z[Math.floor(rnd()*e.z.length)],q=1+Math.floor(rnd()*4),s=i<12?"paid":i<15?"pending":i<17?"exp":"rej";
+ mk({name:names[(i+3)%names.length],ev:e.id,items:[[q,z[0],z[1]]],status:s,auto:s==="paid"?`${1+i%11}:${String(10+i*3%50)} p. m.`:null,ref:String(1e7+Math.floor(rnd()*9e7)),from:banks[i%banks.length]+" - "+names[(i+3)%names.length],date:`${String(19-Math.floor(i/4)).padStart(2,"0")}/12/2026 ${String(10+i%12).padStart(2,"0")}:${String(Math.floor(rnd()*60)).padStart(2,"0")}`})}
+const tot=o=>o.items.reduce((s,i)=>s+i[0]*i[2],0),cnt=o=>o.items.reduce((s,i)=>s+i[0],0),evn=id=>EV.find(e=>e.id===id).t;
+let confirmed24=27;
+const SET={name:"CoverTicket",c1:"#fdcc05",c2:"#0bba77",wa:"+58 412 7977116",mail:"coverticket1@gmail.com",ig:"@covermusicvenezuela",cur:"VES",rate:"0",note:"Coloca tu número de orden en el concepto de la transferencia.",
+ methods:[["Transferencia bancaria","Bancamiga · 0172-0403-37-4030089330 · J-50671705-0",true],["Pago Móvil","Se activa cuando el cliente lo pida",false],["Zelle","Desactivado",false],["Binance Pay (USDT)","Desactivado",false]]};
+const app=document.getElementById("app");
+const pend=()=>ORD.filter(o=>o.status==="sub");
+function nav(cur){document.getElementById("nav").innerHTML=[["resumen","Resumen"],["pagos","Pagos"],["ordenes","Órdenes"],["eventos","Eventos"],["escaner","Escáner"],["usuarios","Usuarios"],["configuracion","Configuración"]]
+ .map(([h,l])=>`<a href="#${h}" class="${cur===h?"on":""}">${l}${h==="pagos"&&pend().length?`<span class="pill">${pend().length}</span>`:""}</a>`).join("")}
+function ask(title,msg,okTxt,cls,reason){return new Promise(res=>{const d=document.getElementById("dlg");document.getElementById("dt").textContent=title;document.getElementById("dm").textContent=msg;const r=document.getElementById("dr");r.style.display=reason?"block":"none";r.value="";
+ const ok=document.getElementById("dok");ok.textContent=okTxt;ok.className="btn "+cls;ok.onclick=()=>{d.close();res(true)};document.getElementById("dc").onclick=()=>{d.close();res(false)};d.showModal()})}
+
+function resumen(){
+ app.innerHTML=`<h1>Resumen</h1><p class="sub">Así ve el cliente sus ventas en tiempo real.</p>
+ <div class="kpis"><div class="card"><span class="mut" style="font-size:15px">Pagos verificados automáticamente (24 h)</span><div class="n g">${confirmed24}</div><span class="dim" style="font-size:13px">API Bancamiga + entradas enviadas por el bot de WhatsApp</span></div>
+ <a href="#pagos" class="card"><span class="mut" style="font-size:15px">Por revisar a mano (respaldo)</span><div class="n" style="color:var(--amb)">${pend().length}</div><span class="dim" style="font-size:13px">Casos que el banco no pudo validar</span></a>
+ <div class="card"><span class="mut" style="font-size:15px">Recaudado (todos los eventos)</span><div class="n" style="font-size:30px">${usd(EV.reduce((s,e)=>s+e.z.reduce((a,z)=>a+z[1]*z[3],0),0))}</div></div>
+ <a href="#evento-nuevo" class="card" style="display:grid;place-items:center;font-size:18px;font-weight:700;color:var(--brand);min-height:110px">+ Crear evento</a></div>
+ <h2>Eventos</h2><div class="evs">${EV.map(e=>{const cap=e.z.reduce((s,z)=>s+z[2],0),sold=e.z.reduce((s,z)=>s+z[3],0),pct=Math.round(sold/cap*100),rev=e.z.reduce((s,z)=>s+z[1]*z[3],0),pe=pend().filter(o=>o.ev===e.id).length;
+  return `<a href="#evento-${e.id}" class="card"><div style="display:flex;justify-content:space-between;gap:12px"><div><b>${e.t}</b><div class="mut" style="font-size:15px">${e.d}</div></div><span class="badge" style="background:#27272a;color:#d4d4d8;align-self:flex-start">${e.status}</span></div>
+  <div class="bar"><i style="width:${pct}%"></i></div><div class="st"><div><small>Vendidas</small>${sold.toLocaleString("es-VE")} / ${cap.toLocaleString("es-VE")}</div><div><small>Apartadas</small>${e.res}</div><div><small>En revisión</small>${pe}</div><div><small>Ingresaron</small>${e.chk}</div></div>
+  ${rev?`<p class="mut" style="font-size:15px;margin:12px 0 0">Recaudado: <b style="color:#fff">${usd(rev)}</b> · ${pct}% vendido</p>`:""}</a>`}).join("")}</div>`;
+}
+
+function pagos(){
+ const P=pend(),A=ORD.filter(o=>o.status==="paid"&&o.auto).slice(0,8);
+ app.innerHTML=`<h1>Pagos</h1><p class="sub">Los pagos se verifican solos con la API de Bancamiga y las entradas salen por WhatsApp con el bot oficial de Meta. Aquí solo llegan, como respaldo, los casos que el banco no pudo validar.</p>
+ <div class="live"><span><i></i>API Bancamiga: conectada</span><span><i></i>Bot de WhatsApp (Meta): conectado</span><span class="dim">Último pago verificado hace 1 min</span></div>
+ <h2>Revisión manual (respaldo)</h2>
+ ${P.length?`<div class="pays">${P.map(o=>`<div class="card pay" data-c="${o.code}"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><span class="mono" style="font-size:19px">${o.code}</span><div class="mut" style="font-size:15px">${evn(o.ev)} · ${o.items.map(i=>`${i[0]}× ${i[1]}`).join(", ")}</div></div><b class="y" style="font-size:26px">${usd(tot(o))}</b></div>
+  <div class="why"><b>Por qué no se verificó solo:</b> ${o.why}</div>
+  <div class="kv"><div><small>Método</small>Transferencia bancaria</div><div><small>Referencia</small><span class="mono" style="font-weight:600">${o.ref}</span></div><div><small>Pagó desde</small>${o.from}</div><div><small>Monto declarado</small>${bs(o.amt)}</div><div><small>Comprador</small>${o.name} · ${o.ci}</div><div><small>WhatsApp</small>${o.phone}</div><div><small>Reportado</small>${o.when}</div></div>
+  <div class="acts"><button class="btn bg" data-a="re">↻ Consultar de nuevo al banco</button><button class="btn bok" data-a="ok">✓ Confirmar a mano</button><button class="btn bg" data-a="no">✕ Rechazar</button></div></div>`).join("")}</div>`
+  :`<div class="card empty">No hay pagos pendientes de revisión. Todo se verificó automáticamente.</div>`}
+ <h2>Verificados automáticamente hoy</h2>
+ <div class="card tw"><table class="stack"><thead><tr><th>Código</th><th>Comprador</th><th>Evento</th><th>Monto</th><th>Referencia</th><th>Verificado</th><th>WhatsApp</th></tr></thead><tbody>
+ ${A.map(o=>`<tr class="cl" data-c="${o.code}"><td class="mono">${o.code}</td><td>${o.name}</td><td>${evn(o.ev)}</td><td>${usd(tot(o))}</td><td class="mut">${o.ref}</td><td><span class="badge s-paid">Auto · ${o.auto}</span></td><td class="g">✓ Entradas enviadas</td></tr>`).join("")}</tbody></table></div>`;
+ app.querySelectorAll("tr.cl").forEach(r=>r.onclick=()=>location.hash="orden-"+r.dataset.c);
+ app.querySelectorAll(".pay button").forEach(b=>b.onclick=async()=>{const c=b.closest(".pay").dataset.c,o=ORD.find(x=>x.code===c);
+  if(b.dataset.a==="re"){toast("Consultando a Bancamiga… la referencia sigue sin coincidir");return}
+  if(b.dataset.a==="ok"){if(!await ask("¿Confirmar a mano el pago "+c+"?",`Hazlo solo si ya viste el pago en la banca en línea. Se emitirán ${cnt(o)} entradas y el bot las enviará al WhatsApp ${o.phone}.`,"Confirmar pago","bok"))return;o.status="paid";o.auto=null;o.manual=true;toast("Pago confirmado. El bot envió las entradas por WhatsApp.")}
+  else{if(!await ask("¿Rechazar pago "+c+"?","Las entradas se liberan y el bot le envía el motivo al comprador por WhatsApp.","Rechazar","bd",true))return;o.status="rej";toast("Pago rechazado")}
+  nav("pagos");pagos();label()});
+}
+
+let fq="",fe="",fs="";
+function ordenes(){
+ const L=ORD.filter(o=>(!fe||o.ev==fe)&&(!fs||o.status===fs)&&(!fq||(o.code+o.name+o.ci+o.phone+o.ref).toLowerCase().includes(fq.toLowerCase())));
+ app.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Órdenes</h1><button class="btn bg" id="csv">Descargar lista (CSV)</button></div>
+ <form class="filters" id="ff" style="margin-top:14px"><input id="q" placeholder="Código, nombre, cédula, teléfono o referencia" value="${esc(fq)}"><select id="e"><option value="">Todos los eventos</option>${EV.map(e=>`<option value="${e.id}" ${fe==e.id?"selected":""}>${e.t}</option>`).join("")}</select>
+ <select id="s"><option value="">Todos los estados</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${fs===k?"selected":""}>${v[0]}</option>`).join("")}</select><button class="btn bp" style="flex:0 0 auto">Buscar</button></form>
+ <div class="card tw"><table class="stack"><thead><tr><th>Código</th><th>Fecha</th><th>Evento</th><th>Comprador</th><th>Entradas</th><th>Total</th><th>Estado</th></tr></thead><tbody>
+ ${L.map(o=>`<tr class="cl" data-c="${o.code}"><td class="mono">${o.code}</td><td class="mut">${o.date}</td><td>${evn(o.ev)}</td><td>${o.name}<div class="dim" style="font-size:13px">${o.phone}</div></td><td>${cnt(o)}</td><td>${usd(tot(o))}</td><td><span class="badge ${ST[o.status][1]}">${ST[o.status][0]}</span>${o.auto?'<div class="dim" style="font-size:12px;margin-top:3px">Verificado automático</div>':""}</td></tr>`).join("")||'<tr><td colspan="7" class="empty">Sin resultados</td></tr>'}</tbody></table></div>
+ <p class="dim" style="font-size:13px">${L.length} órdenes</p>`;
+ const ff=document.getElementById("ff");ff.onsubmit=e=>{e.preventDefault();fq=document.getElementById("q").value;fe=document.getElementById("e").value;fs=document.getElementById("s").value;ordenes();label()};
+ ff.querySelectorAll("select").forEach(s=>s.onchange=()=>ff.requestSubmit());
+ document.getElementById("csv").onclick=()=>toast("En la versión real se descarga la lista en Excel/CSV");
+ app.querySelectorAll("tr.cl").forEach(r=>r.onclick=()=>location.hash="orden-"+r.dataset.c);
+}
+
+function orden(c){
+ const o=ORD.find(x=>x.code===c);if(!o){ordenes();return}
+ app.innerHTML=`<a href="#ordenes" class="mut">← Órdenes</a><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px"><h1 class="mono">${o.code}</h1><span class="badge ${ST[o.status][1]}" style="align-self:center">${ST[o.status][0]}</span></div>
+ <p class="sub">${evn(o.ev)}</p><div class="card pay"><div class="kv" style="margin-top:0"><div><small>Comprador</small>${o.name}</div><div><small>Cédula</small>${o.ci}</div><div><small>WhatsApp</small>${o.phone}</div><div><small>Fecha</small>${o.date}</div><div><small>Referencia</small>${o.ref}</div><div><small>Pagó desde</small>${o.from}</div><div><small>Verificación</small>${o.auto?`<span class="g">Automática con API Bancamiga · ${o.auto}</span>`:o.manual?"Manual (respaldo)":o.status==="sub"?"En revisión manual":"—"}</div><div><small>Entrega</small>${o.status==="paid"?`<span class="g">✓ Enviada por el bot de WhatsApp</span>`:"Pendiente"}</div></div>
+ <table><tbody>${o.items.map(i=>`<tr><td>${i[0]} × ${i[1]}</td><td style="text-align:right">${usd(i[0]*i[2])}</td></tr>`).join("")}<tr><td><b>Total</b></td><td style="text-align:right" class="y"><b>${usd(tot(o))}</b></td></tr></tbody></table>
+ <div class="acts">${o.status==="paid"?'<button class="btn bok" data-t="Enlace de entradas reenviado por WhatsApp">Reenviar entradas por WhatsApp</button><button class="btn bg" data-t="Enlace copiado">Copiar enlace de la orden</button><button class="btn bg" data-t="Orden anulada (demo)">Anular orden</button>':o.status==="sub"?'<a class="btn bp" href="#pagos">Ir a verificar el pago</a>':'<button class="btn bg" data-t="Enlace copiado">Copiar enlace de la orden</button>'}</div></div>`;
+ app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>toast(b.dataset.t));
+}
+
+function eventos(){
+ app.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Eventos</h1><a href="#evento-nuevo" class="btn bp">+ Nuevo evento</a></div>
+ <div class="card tw" style="margin-top:18px"><table class="stack"><thead><tr><th>Evento</th><th>Fecha</th><th>Estado</th><th>Vendidas</th><th>Cola</th><th></th></tr></thead><tbody>
+ ${EV.map(e=>{const cap=e.z.reduce((s,z)=>s+z[2],0),sold=e.z.reduce((s,z)=>s+z[3],0);return `<tr class="cl" data-i="${e.id}"><td><div style="display:flex;gap:12px;align-items:center"><img src="${e.img}" alt="" style="width:44px;height:55px;object-fit:cover;border-radius:8px"><b>${e.t}</b></div></td><td class="mut">${e.d}</td><td><span class="badge" style="background:${e.status==="Publicado"?"#10b981;color:#000":"#27272a"}">${e.status}</span></td><td>${sold.toLocaleString("es-VE")} / ${cap.toLocaleString("es-VE")}</td><td>${e.queue?"Activa":"—"}</td><td class="y">Editar</td></tr>`}).join("")}</tbody></table></div>`;
+ app.querySelectorAll("tr.cl").forEach(r=>r.onclick=()=>location.hash="evento-"+r.dataset.i);
+}
+
+function evento(id){
+ const e=EV.find(x=>x.id==id)||{t:"",d:"",venue:"",city:"",status:"Borrador",queue:false,img:"",z:[["General",0,0,0]]};const nuevo=!EV.includes(e);
+ const zrow=(z,i)=>`<div class="zr"><div><label for="zn${i}">Zona</label><input id="zn${i}" value="${esc(z[0])}"></div><div><label for="zp${i}">Precio (USD)</label><input id="zp${i}" inputmode="decimal" value="${z[1]}"></div><div><label for="zc${i}">Cupo</label><input id="zc${i}" inputmode="numeric" value="${z[2]}"></div><button type="button" class="btn bg" data-rm="${i}">Quitar zona</button></div>`;
+ app.innerHTML=`<a href="#eventos" class="mut">← Eventos</a><h1 style="margin-top:10px">${nuevo?"Nuevo evento":esc(e.t)}</h1><p class="sub">Todo lo que se ve en la página pública se cambia aquí, sin programar.</p>
+ <form id="ef"><div class="card sec"><h2>Información</h2><div class="form"><div class="w"><label for="ft">Nombre del evento</label><input id="ft" value="${esc(e.t)}" placeholder="Ej. Festival de Verano 2027"></div>
+ <div><label for="fd">Fecha y hora</label><input id="fd" value="${esc(e.d)}"></div><div><label for="fv">Lugar</label><input id="fv" value="${esc(e.venue)}"></div><div><label for="fc">Ciudad</label><input id="fc" value="${esc(e.city)}"></div>
+ <div><label for="fs">Estado</label><select id="fs"><option ${e.status==="Borrador"?"selected":""}>Borrador (oculto)</option><option ${e.status==="Publicado"?"selected":""}>Publicado (a la venta)</option><option>Cerrado (visible, sin venta)</option></select></div>
+ <div class="w" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${e.img?`<img src="${e.img}" alt="Afiche" style="width:96px;border-radius:10px">`:'<div class="card" style="width:96px;height:120px;display:grid;place-items:center;font-size:13px" >Sin imagen</div>'}<div><label for="fi">Afiche (vertical)</label><input id="fi" type="file" accept="image/*" style="padding:8px"></div></div>
+ <label class="chk w"><input type="checkbox" id="ff1" ${e.id===2?"checked":""}> Destacar en el carrusel de la portada</label></div></div>
+ <div class="card sec"><h2>Zonas y precios</h2><p class="mut" style="font-size:15px;margin:0">Para preventas por etapas, crea una zona por etapa (ej. «General – Preventa 1») con sus fechas de venta.</p><div id="zs">${e.z.map(zrow).join("")}</div><button type="button" class="btn bg" id="az" style="margin-top:14px">+ Agregar zona</button></div>
+ <div class="card sec"><h2>Reglas de venta y fila virtual</h2><div class="form"><div><label for="fm">Máximo de entradas por persona</label><input id="fm" value="6" inputmode="numeric"></div><div><label for="fh">Minutos para pagar</label><input id="fh" value="20" inputmode="numeric"></div>
+ <label class="chk w"><input type="checkbox" id="fq" ${e.queue?"checked":""}><span>Activar fila virtual <span class="dim">(recomendado al abrir una preventa con mucha demanda)</span></span></label></div></div>
+ <div class="acts"><button class="btn bp">Guardar evento</button>${nuevo?"":`<button type="button" class="btn bg" id="xp">Exportar lista de asistentes</button>`}</div></form>`;
+ const zs=document.getElementById("zs");let n=e.z.length;
+ const bindRm=()=>zs.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>b.closest(".zr").remove());bindRm();
+ document.getElementById("az").onclick=()=>{zs.insertAdjacentHTML("beforeend",zrow(["",0,0,0],n++));bindRm()};
+ document.getElementById("xp")&&(document.getElementById("xp").onclick=()=>toast("En la versión real se descarga la lista en CSV"));
+ document.getElementById("ef").onsubmit=ev=>{ev.preventDefault();toast("Evento guardado (demo)")};
+}
+
+function escaner(){
+ app.innerHTML=`<div class="scan"><h1>Escáner de entradas</h1><p class="sub">El portero abre esta pantalla en su celular y apunta la cámara al QR. Cada QR entra una sola vez.</p>
+ <div class="cam"><span class="dim" style="position:absolute;bottom:16px;font-size:14px">Cámara (en la demo se simula)</span></div>
+ <div class="acts" style="justify-content:center"><button class="btn bok" id="s1">Simular QR válido</button><button class="btn bg" id="s2">Simular QR ya usado</button></div><div id="sr"></div></div>`;
+ const sr=document.getElementById("sr");
+ document.getElementById("s1").onclick=()=>{EV[1].chk++;sr.innerHTML=`<div class="res" style="background:#08251a;border:1px solid #0e5d3f;color:var(--acc)">✓ ENTRADA VÁLIDA<div style="color:#fff;font-weight:500;margin-top:6px">María Pérez · General · Festival de Ejemplo 2027</div></div>`};
+ document.getElementById("s2").onclick=()=>{sr.innerHTML=`<div class="res" style="background:#2a0b0b;border:1px solid #7f1d1d;color:#f87171">✕ YA INGRESÓ<div style="color:#fff;font-weight:500;margin-top:6px">Esta entrada se usó hoy a las 9:12 p. m. en la puerta 2</div></div>`};
+}
+
+function usuarios(){
+ const U=[["Dreisser","Dueño (owner)","Acceso total"],["CoverTicket","Administrador","Eventos, pagos, órdenes y configuración"],["Portero puerta 1","Portero (checker)","Solo el escáner"],["Portero puerta 2","Portero (checker)","Solo el escáner"]];
+ app.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Usuarios</h1><button class="btn bp" id="nu">+ Nuevo usuario</button></div>
+ <div class="card tw" style="margin-top:18px"><table class="stack"><thead><tr><th>Nombre</th><th>Rol</th><th>Puede</th></tr></thead><tbody>${U.map(u=>`<tr><td><b>${u[0]}</b></td><td>${u[1]}</td><td class="mut">${u[2]}</td></tr>`).join("")}</tbody></table></div>`;
+ document.getElementById("nu").onclick=()=>toast("En la versión real se crea con correo y contraseña");
+}
+
+function config(){
+ app.innerHTML=`<h1>Configuración</h1><p class="sub">Datos de la marca y de cobro que ve el comprador.</p>
+ <form id="cf"><div class="card sec"><h2>Marca y contacto</h2><div class="form"><div style="display:flex;gap:14px;align-items:center" class="w"><img src="img/logo-header.png" alt="Logo" style="height:56px;border-radius:8px"><button type="button" class="btn bg" id="cl">Cambiar logo</button></div>
+ <div><label for="cn">Nombre visible</label><input id="cn" value="${SET.name}"></div><div><label for="cw">WhatsApp</label><input id="cw" value="${SET.wa}"></div><div><label for="cm">Correo</label><input id="cm" value="${SET.mail}"></div><div><label for="ci">Instagram</label><input id="ci" value="${SET.ig}"></div>
+ <div><label for="c1">Color principal</label><input id="c1" type="color" value="${SET.c1}" style="padding:4px"></div><div><label for="c2">Color secundario</label><input id="c2" type="color" value="${SET.c2}" style="padding:4px"></div></div></div>
+ <div class="card sec"><h2>Automatizaciones</h2>
+ <div class="method"><div><b>Verificación automática de pagos (API Bancamiga)</b><div class="mut" style="font-size:14px">Cada referencia se comprueba con el banco: monto, fecha y cuenta destino. Si coincide, la orden se paga sola.</div></div><span class="badge s-paid">Conectada</span></div>
+ <div class="method"><div><b>Bot de WhatsApp (API oficial de Meta)</b><div class="mut" style="font-size:14px">Envía las entradas con QR, recordatorios del evento y avisos de pago rechazado desde el número +58 412 7977116.</div></div><span class="badge s-paid">Conectado</span></div>
+ <div class="method"><div><b>Pasar a revisión manual si el banco no responde en</b><div class="mut" style="font-size:14px">Respaldo para referencias de otros bancos que tardan en aparecer.</div></div><select style="width:120px;flex:none"><option>5 min</option><option selected>10 min</option><option>30 min</option></select></div></div>
+ <div class="card sec"><h2>Métodos de pago</h2>${SET.methods.map((m,i)=>`<div class="method"><div><b>${m[0]}</b><div class="mut" style="font-size:14px">${m[1]}</div></div><button type="button" class="sw${m[2]?" on":""}" data-m="${i}" role="switch" aria-checked="${m[2]}" aria-label="${m[0]}"></button></div>`).join("")}
+ <div class="form" style="margin-top:16px"><div><label for="cb">Banco</label><input id="cb" value="Bancamiga (0172)"></div><div><label for="cc">Número de cuenta</label><input id="cc" value="0172-0403-37-4030089330"></div><div><label for="cr">Cédula / RIF</label><input id="cr" value="J-50671705-0"></div><div><label for="ct">Titular</label><input id="ct" value="Cover Music Venezuel@ Producciones C. A."></div>
+ <div><label for="cu">Moneda en que se paga</label><select id="cu"><option selected>Bolívares (Bs.)</option><option>Dólares (USD)</option><option>USDT</option></select></div><div><label for="ca">Tasa (Bs. por 1 USD)</label><input id="ca" value="${SET.rate}" inputmode="decimal"><span class="dim" style="font-size:13px">0 = «a la tasa BCV del día»</span></div>
+ <div class="w"><label for="ce">Nota para el comprador (opcional)</label><textarea id="ce" rows="2">${SET.note}</textarea></div></div></div>
+ <button class="btn bp">Guardar cambios</button></form>`;
+ app.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{const m=SET.methods[b.dataset.m];m[2]=!m[2];b.classList.toggle("on",m[2]);b.setAttribute("aria-checked",m[2])});
+ document.getElementById("cl").onclick=()=>toast("En la versión real se sube el logo nuevo");
+ document.getElementById("cf").onsubmit=e=>{e.preventDefault();toast("Configuración guardada (demo)")};
+}
+
+function route(){const h=location.hash.slice(1)||"resumen";const base=h.split("-")[0];
+ nav({orden:"ordenes",evento:"eventos"}[base]||base);
+ if(base==="orden")orden(h.slice(6));else if(base==="evento")evento(h.slice(7));
+ else({pagos,ordenes,eventos,escaner,usuarios,configuracion:config}[h]||resumen)();label();scrollTo(0,0)}
+function label(){app.querySelectorAll("table.stack").forEach(t=>{const hs=[...t.querySelectorAll("th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.cells].forEach((c,i)=>{if(c.colSpan===1)c.dataset.l=hs[i]||""}))})}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>

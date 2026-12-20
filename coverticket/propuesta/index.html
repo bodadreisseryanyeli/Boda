@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta página web CoverTicket</title>
+<meta name="claude:search" content="Propuesta de diseño de una página web de boletería digital. Muestra el alcance, los pasos del proyecto y maquetas oscuras en negro, amarillo y verde de la portada con eventos, la página de un evento con tipos de entrada, el pago y la entrada con QR en el celular, y el panel de administrador. Parecida a una ticketera de conciertos.">
+<style>
+@page { size: Letter; margin: 16mm 18mm 18mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #1d2433; font-size: 10pt; line-height: 1.42; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1 { font-size: 25pt; line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.5px; }
+h2 { font-size: 15pt; color: #c2570c; margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #ffedd5; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 10px 0 4px; color: #111827; page-break-after: avoid; }
+p { margin: 0 0 8px; }
+.page { page-break-before: always; }
+.cover { height: 244mm; display: flex; flex-direction: column; justify-content: space-between; }
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:22mm;height:22mm}.bn{font-size:14pt;font-weight:700;color:#111}.bh{color:#ea6a0c;font-weight:600;font-size:10pt}
+.band { background: #000; color: #fff; border-radius: 16px; padding: 26px 34px 30px; border-left: 6px solid #f97316; }
+.band .kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 9pt; color: #f9c80e; margin-bottom: 10px; }
+.band h1 { color: #fff; }
+.band .sub { font-size: 12pt; opacity: .92; max-width: 150mm; }
+.band .ctlogo { display:block; width: 92mm; margin: 4px auto 18px; }
+.meta { width: 100%; border-collapse: collapse; font-size: 10.3pt; }
+.meta td { padding: 4px 12px 4px 0; border: none; }
+.meta td:first-child { color: #6b7280; width: 45mm; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; page-break-inside: avoid; }
+th { background: #fff7ed; color: #c2570c; text-align: left; font-weight: 600; font-size: 9.5pt; }
+th, td { padding: 5px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; font-size: 9.3pt; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; }
+.card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 9px 12px; page-break-inside: avoid; }
+.card b { color: #c2570c; }
+.card ul { margin: 4px 0 0; padding-left: 16px; }
+ul, ol { margin: 4px 0 10px; padding-left: 20px; }
+li { margin-bottom: 1px; }
+.note { font-size: 9.2pt; line-height: 1.45; background: #fff7ed; border-left: 4px solid #f97316; padding: 8px 12px; border-radius: 6px; margin: 7px 0; page-break-inside: avoid; }
+.total td { font-weight: 700; background: #f9fafb; }
+.small { font-size: 9pt; color: #6b7280; }
+.right { text-align: right; white-space: nowrap; }
+.sign { display: flex; gap: 30px; margin-top: 16px; page-break-inside: avoid; }
+.sign div { flex: 1; border-top: 1px solid #9ca3af; padding-top: 6px; font-size: 9.5pt; color: #4b5563; }
+.flow { display: flex; gap: 6px; margin: 8px 0 12px; }
+.step { flex: 1; background: #fff7ed; border: 1px solid #ffedd5; border-radius: 10px; padding: 9px; font-size: 9pt; }
+.step .n { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #f97316; color: #fff; text-align: center; font-weight: 700; font-size: 9pt; line-height: 20px; margin-bottom: 4px; }
+.caption { font-size: 9.2pt; color: #4b5563; margin: 6px 0 0; }
+
+/* ======== MAQUETAS (marca CoverTicket) ======== */
+:root { --y:#ffcc1a; --g:#1fbf7a; --bk:#0a0a0a; --s1:#141414; --s2:#1d1d1d; --ln:#2a2a2a; --mut:#9a9a9a; }
+.browser { border-radius: 12px; overflow: hidden; border: 1px solid #d1d5db; box-shadow: 0 6px 18px rgba(0,0,0,.12); background: var(--bk); color: #fff; page-break-inside: avoid; }
+.bar { background: #e5e7eb; height: 26px; display:flex; align-items:center; gap:6px; padding: 0 10px; }
+.bar i { width:9px; height:9px; border-radius:50%; background:#f87171; display:inline-block; }
+.bar i:nth-child(2){background:#fbbf24}.bar i:nth-child(3){background:#34d399}
+.bar .url { margin-left: 12px; flex:1; background:#fff; border-radius: 6px; height: 16px; font-size: 8pt; color:#6b7280; padding: 0 8px; line-height:16px; }
+.nav { display:flex; align-items:center; justify-content: space-between; padding: 10px 18px; background:#000; border-bottom: 1px solid var(--ln); }
+.nav img { height: 30px; }
+.nav .links { display:flex; gap: 16px; font-size: 8.5pt; color: #d4d4d4; align-items:center; }
+.btn { display:inline-block; background: var(--y); color:#000; font-weight: 800; border-radius: 8px; padding: 6px 12px; font-size: 8.5pt; }
+.btn.g { background: var(--g); color:#fff; }
+.btn.o { background: transparent; border:1px solid var(--y); color: var(--y); }
+.hero { position: relative; height: 190px; margin: 14px 18px 0; border-radius: 14px; overflow: hidden;
+  background: radial-gradient(circle at 78% 30%, rgba(255,204,26,.55), transparent 38%), radial-gradient(circle at 60% 90%, rgba(31,191,122,.55), transparent 40%), linear-gradient(120deg,#050505 30%,#1a1a1a); }
+.hero .beams { position:absolute; inset:0; background: repeating-linear-gradient(100deg, transparent 0 38px, rgba(255,255,255,.05) 38px 40px); }
+.hero .crowd { position:absolute; left:0; right:0; bottom:0; height: 46px; background:
+  radial-gradient(14px 18px at 5% 100%, #000 98%, transparent), radial-gradient(16px 22px at 12% 100%, #000 98%, transparent), radial-gradient(14px 18px at 20% 100%, #000 98%, transparent), radial-gradient(16px 24px at 29% 100%, #000 98%, transparent), radial-gradient(14px 19px at 37% 100%, #000 98%, transparent), radial-gradient(16px 23px at 46% 100%, #000 98%, transparent), radial-gradient(14px 18px at 55% 100%, #000 98%, transparent), radial-gradient(16px 24px at 64% 100%, #000 98%, transparent), radial-gradient(14px 18px at 73% 100%, #000 98%, transparent), radial-gradient(16px 22px at 82% 100%, #000 98%, transparent), radial-gradient(14px 19px at 91% 100%, #000 98%, transparent), radial-gradient(16px 23px at 98% 100%, #000 98%, transparent); }
+.hero .txt { position:absolute; left: 24px; top: 28px; max-width: 330px; }
+.tag { display:inline-block; background: var(--g); color:#fff; font-size: 7.5pt; font-weight: 800; letter-spacing: 1px; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+.tag.y { background: var(--y); color:#000; }
+.hero h4 { font-size: 21pt; line-height: 1.05; margin: 8px 0 6px; font-weight: 900; text-transform: uppercase; }
+.hero p { font-size: 8.8pt; color:#e5e5e5; margin: 0 0 10px; }
+.dots { position:absolute; bottom: 10px; right: 18px; display:flex; gap:5px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: #555; }
+.dots i:first-child { background: var(--y); width: 18px; border-radius: 4px; }
+.search { margin: 12px 18px 0; display:flex; gap: 8px; }
+.search .in { flex:1; background: var(--s2); border:1px solid var(--ln); border-radius: 8px; padding: 6px 10px; font-size: 8.3pt; color: var(--mut); }
+.chip { background: var(--s2); border:1px solid var(--ln); border-radius: 20px; padding: 5px 11px; font-size: 8pt; color:#ddd; }
+.chip.on { background: var(--y); color:#000; border-color: var(--y); font-weight: 700; }
+.sec { margin: 14px 18px 4px; display:flex; justify-content: space-between; align-items: baseline; }
+.sec b { font-size: 11pt; } .sec span { font-size: 8pt; color: var(--y); }
+.grid { display:grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 6px 18px 16px; }
+.ev { background: var(--s1); border-radius: 10px; overflow:hidden; border: 1px solid var(--ln); }
+.ev .img { height: 86px; position: relative; }
+.ev .img .d { position:absolute; top:6px; left:6px; background:#000; border-radius: 6px; text-align:center; padding: 2px 6px; line-height: 1.05; }
+.ev .img .d b { display:block; font-size: 11pt; color: var(--y); } .ev .img .d small { font-size: 6.5pt; color:#ccc; }
+.ev .bd { padding: 7px 8px 9px; }
+.ev .t { font-size: 8.6pt; font-weight: 800; line-height: 1.15; }
+.ev .l { font-size: 7.3pt; color: var(--mut); margin: 2px 0 6px; }
+.ev .row { display:flex; justify-content: space-between; align-items: center; font-size: 7.4pt; color:#ccc; }
+.ev .row .btn { padding: 3px 8px; font-size: 7.4pt; }
+.i1 { background: linear-gradient(135deg,#ffcc1a,#ff7a00 60%,#1a1a1a); }
+.i2 { background: linear-gradient(135deg,#1fbf7a,#0b5f3d 55%,#000); }
+.i3 { background: linear-gradient(135deg,#7c3aed,#111 70%), #111; }
+.i4 { background: linear-gradient(135deg,#ef4444,#7f1d1d 60%,#000); }
+.foot { background:#000; border-top:1px solid var(--ln); padding: 9px 18px; display:flex; justify-content: space-between; font-size: 7.5pt; color: var(--mut); }
+.foot b { color: var(--g); }
+
+/* evento */
+.evhero { height: 120px; position: relative; background: radial-gradient(circle at 80% 20%, rgba(255,204,26,.6), transparent 40%), linear-gradient(120deg,#000 35%,#0b5f3d); }
+.evhero .crowd { position:absolute; left:0; right:0; bottom:0; height: 40px; }
+.evwrap { display:grid; grid-template-columns: 1.25fr 1fr; gap: 14px; padding: 0 18px 16px; margin-top: -46px; position: relative; }
+.poster { width: 92px; height: 120px; border-radius: 10px; border: 2px solid var(--y); float:left; margin-right: 12px; }
+.evinfo h4 { font-size: 16pt; font-weight: 900; text-transform: uppercase; margin: 50px 0 2px; line-height: 1.05; }
+.evinfo .m { font-size: 8.3pt; color: #d4d4d4; line-height: 1.6; }
+.evinfo .m b { color: var(--y); }
+.desc { clear: both; padding-top: 10px; font-size: 8.3pt; color:#cfcfcf; }
+.map { margin-top: 8px; background: var(--s1); border:1px solid var(--ln); border-radius: 10px; padding: 10px; }
+.map .stage { background:#333; color:#bbb; text-align:center; font-size: 7pt; letter-spacing: 2px; border-radius: 4px; padding: 3px; margin: 0 40px 6px; }
+.map .zones { display:grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 5px; font-size: 7pt; text-align:center; font-weight: 800; }
+.map .zones div { border-radius: 5px; padding: 8px 2px; }
+.zvip { background: var(--y); color:#000; } .zgen { background: var(--g); } .zpal { background: #7c3aed; }
+.tickets { background: var(--s1); border: 1px solid var(--ln); border-radius: 12px; padding: 12px; margin-top: 52px; }
+.tickets h5 { margin: 0 0 8px; font-size: 10pt; }
+.tk { display:flex; justify-content: space-between; align-items:center; border: 1px solid var(--ln); background: var(--s2); border-radius: 9px; padding: 7px 9px; margin-bottom: 6px; }
+.tk .n { font-size: 8.6pt; font-weight: 800; } .tk .n small { display:block; font-weight: 400; color: var(--mut); font-size: 7.2pt; }
+.tk .p { font-size: 9.5pt; font-weight: 900; color: var(--y); text-align: right; } .tk .p small { display:block; color: var(--mut); font-weight: 400; font-size: 6.8pt; }
+.qty { display:flex; align-items:center; gap: 6px; margin-left: 8px; }
+.qty i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #555; text-align:center; line-height: 16px; font-size: 9pt; }
+.qty i.a { background: var(--y); color:#000; border-color: var(--y); font-weight: 900; }
+.tk.sold { opacity: .45; } .tk.sel { border-color: var(--y); }
+.sum { border-top: 1px dashed #444; margin-top: 8px; padding-top: 8px; font-size: 8.5pt; display:flex; justify-content: space-between; }
+.sum b { color: var(--y); font-size: 11pt; }
+.timer { font-size: 7.4pt; color: var(--g); margin: 6px 0; }
+
+/* telefonos */
+.phones { display:flex; gap: 22px; justify-content: center; page-break-inside: avoid; }
+.phone { width: 250px; border-radius: 30px; background: #111; padding: 9px; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+.screen { border-radius: 22px; background: var(--bk); color:#fff; overflow: hidden; height: 600px; position: relative; }
+.notch { width: 80px; height: 16px; background:#111; border-radius: 0 0 10px 10px; margin: 0 auto; }
+.ph { padding: 8px 14px; }
+.ph .top { display:flex; align-items:center; justify-content: space-between; margin-bottom: 8px; }
+.ph .top img { height: 22px; }
+.ph h6 { font-size: 11pt; margin: 4px 0 2px; } .ph .sm { font-size: 7.6pt; color: var(--mut); }
+.steps { display:flex; gap: 4px; margin: 8px 0 10px; } .steps i { flex:1; height: 4px; border-radius: 3px; background:#333; } .steps i.on { background: var(--y); }
+.bank { background: var(--s1); border:1px solid var(--ln); border-radius: 10px; padding: 9px 10px; margin-bottom: 8px; }
+.bank .bh2 { display:flex; align-items:center; gap: 8px; margin-bottom: 6px; }
+.bank .lg { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg,#0e7a4f,#1fbf7a); color:#fff; font-weight: 900; font-size: 11pt; text-align:center; line-height: 28px; }
+.kv { display:flex; justify-content: space-between; font-size: 7.6pt; padding: 3px 0; border-bottom: 1px solid #222; }
+.kv span { color: var(--mut); } .kv b { font-weight: 700; } .kv b.y { color: var(--y); }
+.fld { background: var(--s2); border:1px solid var(--ln); border-radius: 8px; padding: 6px 9px; font-size: 7.6pt; color: var(--mut); margin-bottom: 6px; }
+.fld b { color:#fff; display:block; font-size: 8.4pt; font-weight: 600; }
+.up { border: 1.5px dashed #555; border-radius: 8px; padding: 9px; text-align:center; font-size: 7.6pt; color: var(--mut); margin-bottom: 8px; }
+.full { display:block; text-align:center; padding: 9px; border-radius: 10px; font-size: 9pt; }
+.ticket { margin: 6px 2px; background: #fff; color: #000; border-radius: 14px; overflow: hidden; position: relative; }
+.ticket .th { background: #000; padding: 10px 12px; border-bottom: 4px solid var(--y); }
+.ticket .th img { height: 24px; }
+.ticket .th .en { font-size: 10.5pt; font-weight: 900; color:#fff; text-transform: uppercase; margin-top: 6px; line-height: 1.1; }
+.ticket .th .dt { font-size: 7.4pt; color: var(--y); }
+.ticket .tb { padding: 10px 12px; }
+.ticket .qr { width: 132px; height: 132px; margin: 4px auto 6px; display:block; }
+.ticket .cut { border-top: 2px dashed #ccc; margin: 6px -12px; position: relative; }
+.ticket .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 7.4pt; }
+.ticket .grid2 span { color: #6b7280; display:block; font-size: 6.6pt; text-transform: uppercase; }
+.ticket .ok { background: var(--g); color:#fff; text-align:center; font-weight: 800; font-size: 7.8pt; padding: 5px; }
+.ticket .zone { display:inline-block; background: var(--y); font-weight: 900; font-size: 8pt; padding: 2px 8px; border-radius: 4px; }
+.wa { background: #0b141a; border-radius: 10px; padding: 7px; margin-top: 6px; font-size: 7.4pt; }
+.wa .bub { background: #005c4b; color:#e9edef; border-radius: 8px; padding: 6px 8px; }
+
+/* admin */
+.adm { display:grid; grid-template-columns: 128px 1fr; min-height: 430px; }
+.side { background: #000; border-right: 1px solid var(--ln); padding: 12px 10px; font-size: 8.2pt; }
+.side img { height: 26px; margin-bottom: 14px; }
+.side div { padding: 6px 8px; border-radius: 7px; color:#bdbdbd; margin-bottom: 2px; }
+.side div.on { background: var(--y); color:#000; font-weight: 800; }
+.main { padding: 12px 14px; background: #0f0f0f; }
+.main .hd { display:flex; justify-content: space-between; align-items:center; margin-bottom: 10px; }
+.main .hd b { font-size: 12pt; }
+.kpis { display:grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 10px; }
+.kpi { background: var(--s1); border:1px solid var(--ln); border-radius: 10px; padding: 8px 10px; }
+.kpi span { font-size: 7.2pt; color: var(--mut); } .kpi b { display:block; font-size: 14pt; font-weight: 900; } .kpi small { font-size: 7pt; color: var(--g); }
+.two { display:grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
+.panel { background: var(--s1); border:1px solid var(--ln); border-radius: 10px; padding: 9px 10px; }
+.panel h5 { margin: 0 0 6px; font-size: 9pt; display:flex; justify-content: space-between; } .panel h5 span { color: var(--y); font-size: 7.4pt; font-weight: 600; }
+.chart { height: 108px; display:flex; align-items:flex-end; gap: 6px; padding-top: 6px; border-bottom: 1px solid #333; }
+.chart i { flex:1; background: var(--g); border-radius: 3px 3px 0 0; } .chart i.y { background: var(--y); }
+.xl { display:flex; justify-content: space-between; font-size: 6.6pt; color: var(--mut); margin-top: 3px; }
+.zbar { font-size: 7.6pt; margin-bottom: 6px; } .zbar .tr { height: 7px; background:#2a2a2a; border-radius: 4px; margin-top: 2px; overflow:hidden; } .zbar .tr i { display:block; height:100%; background: var(--y); }
+.zbar .tr i.g { background: var(--g); } .zbar .tr i.p { background: #7c3aed; }
+table.pend { margin: 0; } table.pend th { background: transparent; color: var(--mut); font-size: 7pt; font-weight: 600; border-bottom: 1px solid #333; padding: 4px 5px; }
+table.pend td { font-size: 7.6pt; color:#e5e5e5; border-bottom: 1px solid #222; padding: 5px; }
+.st { font-size: 6.8pt; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+.st.p { background: rgba(255,204,26,.15); color: var(--y); } .st.ok { background: rgba(31,191,122,.15); color: var(--g); }
+.mini { font-size: 6.8pt; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
+.mini.a { background: var(--g); color:#fff; } .mini.r { background: #3a3a3a; color:#ddd; }
+@media screen { :root{color-scheme:light} html{background:#fff} body { max-width: 820px; margin: 0 auto; padding: 28px 20px 48px; background:#fff; } .page { margin-top: 48px; } .cover { height: auto; gap: 28px; } img { max-width: 100%; } }
+@media screen and (max-width: 760px) { .browser { zoom: .72; } .cards { grid-template-columns: 1fr; } .flow { flex-wrap: wrap; } .step { flex: 1 1 30%; } .phones { flex-wrap: wrap; } .cover .band { padding: 20px; } }
+@media screen and (max-width: 520px) { .browser { zoom: .5; } h1 { font-size: 20pt; } }
+@media screen{body{max-width:860px;margin:0 auto;padding:0 18px 40px;background:#fff}.page{margin-top:40px;padding-top:30px;border-top:1px dashed #e5e7eb}.cover{height:auto;min-height:80vh;gap:24px}
+.dl{position:sticky;top:0;z-index:9;background:#000;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;margin:0 -18px 20px;font-size:14px}
+.dl a{color:#000;background:#fdcc05;padding:9px 14px;border-radius:10px;font-weight:700;text-decoration:none}.dl a.o{background:#1f1f23;color:#fff}}
+@media screen and (max-width:640px){.cards{grid-template-columns:1fr}table{display:block;overflow-x:auto}}
+@media print{.dl{display:none}}
+</style><meta name="robots" content="noindex"></head><body><div class="dl"><span>Propuesta CoverTicket</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="o" href="../">← Inicio</a><a href="Propuesta_CoverTicket.pdf" download>Descargar PDF</a></span></div>
+
+<!-- ================= PORTADA ================= -->
+<section class="cover">
+  <div>
+    <div class="brand" style="margin-bottom:16px"><img src="dj_logo.png"><div><div class="bn">Marketing Company Dj Group</div><div class="bh">Dreisser · @dreisser_drew</div></div></div>
+    <div class="band">
+      <img class="ctlogo" src="ct_logo.png">
+      <div class="kicker">Propuesta de servicios · Diseño y desarrollo web</div>
+      <h1>Plataforma de boletería digital CoverTicket</h1>
+      <p class="sub">Página web propia para vender entradas de conciertos, shows y eventos en vivo: cartelera de eventos, tipos de entrada, pago por Bancamiga, entrega de la entrada con código QR por WhatsApp y panel de administración.</p>
+    </div>
+  </div>
+  <table class="meta">
+    <tr><td>Preparada para</td><td><b>Cover Music Venezuel@ Producciones C.A.</b> (CoverTicket)<br><span class="small">RIF J-506717050 · coverticket1@gmail.com · WhatsApp 0412-7977116</span></td></tr>
+    <tr><td>Preparada por</td><td><b>Dreisser</b> · @dreisser_drew</td></tr>
+    <tr><td>Empresa</td><td><b>Marketing Company Dj Group</b></td></tr>
+    <tr><td>Fecha</td><td>20 de diciembre de 2026</td></tr>
+      </table>
+</section>
+
+<!-- ================= RESUMEN + ALCANCE ================= -->
+<section class="page">
+<h2 style="margin-top:0">1. Resumen</h2>
+<p>Proponemos crear la página web oficial de <b>CoverTicket</b>, tu plataforma de boletería digital, con un estilo moderno al nivel de las grandes ticketeras del país: portada con los eventos destacados, una página por evento con sus tipos de entrada, compra en pocos pasos y la entrada con código QR enviada al comprador por WhatsApp.</p>
+<p>La página se entrega <b>lista para vender</b>, con la marca de CoverTicket (negro, amarillo y verde), su <b>dominio propio y hosting</b>, y un usuario administrador para que CoverTicket cargue sus eventos y controle sus ventas sin depender de nadie.</p>
+
+<h3>Cómo compra el cliente</h3>
+<div class="flow">
+  <div class="step"><span class="n">1</span><br>Elige el evento en la cartelera</div>
+  <div class="step"><span class="n">2</span><br>Escoge el tipo y la cantidad de entradas</div>
+  <div class="step"><span class="n">3</span><br>Paga por Bancamiga y carga la referencia</div>
+  <div class="step"><span class="n">4</span><br>CoverTicket confirma el pago en el panel</div>
+  <div class="step"><span class="n">5</span><br>Recibe su entrada QR por WhatsApp y correo</div>
+</div>
+
+<h2>2. Alcance</h2>
+<div class="cards">
+  <div class="card"><b>Página web de CoverTicket</b>
+    <ul><li>Portada con banner de eventos destacados y cartelera</li>
+    <li>Buscador y filtros por ciudad, fecha y categoría</li>
+    <li>Secciones: Nosotros, Preguntas frecuentes, Contacto y redes</li>
+    <li>Diseño adaptado a celular, rápido y optimizado para Google</li></ul></div>
+  <div class="card"><b>Página de cada evento</b>
+    <ul><li>Afiche, fecha, hora, lugar, mapa y descripción</li>
+    <li>Tipos de entrada (General, VIP, Palco, Mesas...) con precio y cupo</li>
+    <li>Precios por etapa (preventa, regular) y aviso de agotado</li>
+    <li>Reserva temporal de la entrada mientras el cliente paga</li></ul></div>
+  <div class="card"><b>Pago por Bancamiga</b>
+    <ul><li>Datos de la cuenta jurídica y monto en Bs. a tasa del día</li>
+    <li>El comprador carga referencia y comprobante</li>
+    <li>Bloqueo de referencias repetidas</li>
+    <li>Listo para sumar la verificación automática cuando el banco apruebe su API</li></ul></div>
+  <div class="card"><b>Entradas con QR</b>
+    <ul><li>Entrada digital única, a nombre y cédula del comprador</li>
+    <li>Envío por WhatsApp y respaldo por correo</li>
+    <li>Escaneo en la puerta desde el celular, una sola entrada por QR</li>
+    <li>Límite de entradas por persona</li></ul></div>
+</div>
+<div class="card" style="margin-top:8px"><b>Panel de administrador</b> — usuario propio para CoverTicket: crear y editar eventos, tipos de entrada y precios; aprobar o rechazar pagos; ver ventas en tiempo real por evento y zona; lista de compradores; cortesías; reportes descargables en Excel.</div>
+<div class="card" style="margin-top:8px"><b>Dominio y hosting</b> — dominio propio (por ejemplo <i>coverticket.com</i>, según disponibilidad), hosting en servidor VPS preparado para picos de venta, certificado de seguridad SSL (candado) y protección contra ataques.</div>
+</section>
+
+<!-- ================= MAQUETA 1: PORTADA ================= -->
+<section class="page">
+<h2 style="margin-top:0">3. Maquetas de la página</h2>
+<p class="small" style="margin-bottom:8px">Vista previa del diseño propuesto con la marca de CoverTicket. Los eventos, precios y datos que aparecen son de ejemplo. El diseño final se ajusta con los comentarios del cliente.</p>
+<h3>3.1 Portada con eventos</h3>
+<div class="browser">
+  <div class="bar"><i></i><i></i><i></i><div class="url">🔒 coverticket.com</div></div>
+  <div class="nav"><img src="ct_logo.png"><div class="links"><span>Eventos</span><span>Conciertos</span><span>Fiestas</span><span>Teatro</span><span>Ayuda</span><span class="btn o">Mis entradas</span></div></div>
+  <div class="hero"><div class="beams"></div>
+    <div class="txt"><span class="tag y">Preventa activa</span><h4>Festival Urbano<br>Caracas 2027</h4><p>Sábado 13 de marzo · 7:00 p.m.<br>Los mejores artistas del género en una sola noche.</p><span class="btn">Comprar entradas</span></div>
+    <div class="crowd"></div><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+  <div class="search"><div class="in">🔍 Busca un artista, evento o lugar...</div><span class="chip on">Todos</span><span class="chip">Caracas</span><span class="chip">Valencia</span><span class="chip">Maracaibo</span><span class="chip">Esta semana</span></div>
+  <div class="sec"><b>Próximos eventos</b><span>Ver todos →</span></div>
+  <div class="grid">
+    <div class="ev"><div class="img i1"><div class="d"><b>13</b><small>MAR</small></div></div><div class="bd"><div class="t">Festival Urbano Caracas 2027</div><div class="l">📍 Caracas</div><div class="row"><span>Desde <b style="color:#ffcc1a">$25</b></span><span class="btn">Comprar</span></div></div></div>
+    <div class="ev"><div class="img i2"><div class="d"><b>20</b><small>FEB</small></div></div><div class="bd"><div class="t">Noche de Salsa en Vivo</div><div class="l">📍 Valencia</div><div class="row"><span>Desde <b style="color:#ffcc1a">$15</b></span><span class="btn">Comprar</span></div></div></div>
+    <div class="ev"><div class="img i3"><div class="d"><b>06</b><small>MAR</small></div></div><div class="bd"><div class="t">Rock Nacional Tour</div><div class="l">📍 Maracaibo</div><div class="row"><span>Desde <b style="color:#ffcc1a">$20</b></span><span class="btn">Comprar</span></div></div></div>
+    <div class="ev"><div class="img i4"><div class="d"><b>27</b><small>MAR</small></div></div><div class="bd"><div class="t">Stand Up Comedy Night</div><div class="l">📍 Caracas</div><div class="row"><span style="color:#ef4444;font-weight:800">AGOTADO</span><span class="btn o">Avisarme</span></div></div></div>
+  </div>
+  <div class="foot"><span>CoverTicket · Cover Music Venezuel@ Producciones C.A. · RIF J-506717050</span><span><b>WhatsApp 0412-7977116</b> · coverticket1@gmail.com</span></div>
+</div>
+<p class="caption">Banner rotativo con los eventos destacados, buscador, filtros por ciudad y cartelera con fecha, lugar y precio desde. Botón directo de compra y contacto por WhatsApp.</p>
+</section>
+
+<!-- ================= MAQUETA 2: EVENTO ================= -->
+<section class="page">
+<h3 style="margin-top:0">3.2 Página del evento con tipos de entrada</h3>
+<div class="browser">
+  <div class="bar"><i></i><i></i><i></i><div class="url">🔒 coverticket.com/eventos/festival-urbano-caracas-2027</div></div>
+  <div class="nav"><img src="ct_logo.png"><div class="links"><span>Eventos</span><span>Ayuda</span><span class="btn o">Mis entradas</span></div></div>
+  <div class="evhero"><div class="crowd hero" style="position:absolute;margin:0;height:40px;background:none"></div></div>
+  <div class="evwrap">
+    <div class="evinfo">
+      <div class="poster i1"></div>
+      <span class="tag" style="margin-top:52px">Concierto</span>
+      <h4 style="margin-top:6px">Festival Urbano<br>Caracas 2027</h4>
+      <div class="m">📅 <b>Sábado 13 de marzo de 2027</b><br>🕖 Puertas 5:00 p.m. · Show 7:00 p.m.<br>📍 Caracas, Venezuela · +18 años</div>
+      <div class="desc">Una noche con los artistas más escuchados del género urbano. Entrada digital con QR, válida para una persona. Compra segura y entrega inmediata por WhatsApp.</div>
+      <div class="map"><div class="stage">TARIMA</div><div class="zones"><div class="zpal">PALCO</div><div class="zvip">VIP</div><div class="zpal">PALCO</div></div><div class="zones" style="grid-template-columns:1fr;margin-top:5px"><div class="zgen">GENERAL</div></div></div>
+    </div>
+    <div class="tickets">
+      <h5>Selecciona tus entradas</h5>
+      <div class="tk"><div class="n">General<small>Preventa · Acceso a pista</small></div><div style="display:flex;align-items:center"><div class="p">$25<small>Bs. a tasa BCV</small></div><div class="qty"><i>−</i>0<i>+</i></div></div></div>
+      <div class="tk sel"><div class="n">VIP<small>Frente a tarima · Barra exclusiva</small></div><div style="display:flex;align-items:center"><div class="p">$60<small>Quedan 38</small></div><div class="qty"><i>−</i>2<i class="a">+</i></div></div></div>
+      <div class="tk"><div class="n">Palco (6 personas)<small>Mesa, servicio y vista elevada</small></div><div style="display:flex;align-items:center"><div class="p">$420<small>Quedan 4</small></div><div class="qty"><i>−</i>0<i>+</i></div></div></div>
+      <div class="tk sold"><div class="n">Early Bird<small>Primera etapa</small></div><div class="p" style="color:#ef4444">AGOTADO</div></div>
+      <div class="sum"><span>2 × VIP</span><b>$120,00</b></div>
+      <div class="timer">⏱ Tus entradas quedan apartadas por 10:00 minutos</div>
+      <span class="btn full">Continuar al pago</span>
+    </div>
+  </div>
+</div>
+<p class="caption">Cada evento muestra su afiche, datos, mapa de zonas y los tipos de entrada con precio, cupo restante y estado (agotado). Al continuar, las entradas quedan apartadas unos minutos para que nadie más las compre mientras se paga.</p>
+</section>
+
+<!-- ================= MAQUETA 3: PAGO + QR ================= -->
+<section class="page">
+<h3 style="margin-top:0">3.3 Pago por Bancamiga y entrada con QR (vista en celular)</h3>
+<div class="phones">
+  <div class="phone"><div class="screen"><div class="notch"></div><div class="ph">
+    <div class="top"><img src="ct_logo.png"><span class="sm">Paso 2 de 3</span></div>
+    <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+    <h6>Realiza tu pago</h6><div class="sm" style="margin-bottom:8px">Festival Urbano · 2 × VIP</div>
+    <div class="bank"><div class="bh2"><div class="lg">B</div><div><b style="font-size:9pt">Bancamiga</b><div class="sm">Cuenta jurídica</div></div></div>
+      <div class="kv"><span>Titular</span><b>Cover Music Venezuel@ Prod. C.A.</b></div>
+      <div class="kv"><span>RIF</span><b>J-506717050</b></div>
+      <div class="kv"><span>Cuenta</span><b>0172 •••• •••• ••••</b></div>
+      <div class="kv"><span>Monto a pagar</span><b class="y">Bs. a tasa BCV del día</b></div>
+      <div class="kv" style="border:none"><span>Equivale a</span><b>$120,00</b></div></div>
+    <div class="fld">Nombre y apellido<b>María González</b></div>
+    <div class="fld">Cédula y teléfono (WhatsApp)<b>V-24.567.890 · 0414-0000000</b></div>
+    <div class="fld">N.º de referencia<b>004815273</b></div>
+    <div class="up">📎 Adjuntar comprobante de pago</div>
+    <span class="btn full">Enviar pago</span>
+    <div class="sm" style="text-align:center;margin-top:6px">Te avisaremos por WhatsApp cuando se confirme</div>
+  </div></div></div>
+
+  <div class="phone"><div class="screen"><div class="notch"></div><div class="ph">
+    <div class="top"><img src="ct_logo.png"><span class="sm" style="color:#1fbf7a">✔ Pago confirmado</span></div>
+    <div class="ticket">
+      <div class="th"><div class="dt">SÁB 13 MAR 2027 · 7:00 P.M.</div><div class="en">Festival Urbano Caracas 2027</div></div>
+      <div class="tb">
+        <div style="text-align:center"><span class="zone">VIP · Entrada 1 de 2</span></div>
+        <img class="qr" src="qr.svg">
+        <div style="text-align:center;font-size:7.4pt;font-weight:700;letter-spacing:1px">CT-27-004815</div>
+        <div class="cut"></div>
+        <div class="grid2"><div><span>Titular</span>María González</div><div><span>Cédula</span>V-24.567.890</div><div><span>Lugar</span>Caracas</div><div><span>Puertas</span>5:00 p.m.</div></div>
+      </div>
+      <div class="ok">ENTRADA VÁLIDA · UN SOLO INGRESO</div>
+    </div>
+    <div class="wa"><div class="bub">🎟 ¡Hola María! Tu pago fue confirmado. Aquí tienen tus 2 entradas VIP para Festival Urbano. Muestra el QR en la puerta. — CoverTicket</div></div>
+  </div></div></div>
+</div>
+<p class="caption" style="margin-top:10px">Izquierda: el comprador ve los datos de la cuenta jurídica de Bancamiga, paga desde su banco y carga la referencia y el comprobante. Derecha: al confirmarse el pago recibe su entrada con QR único, a su nombre, por WhatsApp y por correo. En la puerta se escanea desde un celular y el QR queda usado. Cuando Bancamiga habilite su API, el pago se confirmará solo, sin revisión manual.</p>
+</section>
+
+<!-- ================= MAQUETA 4: ADMIN ================= -->
+<section class="page">
+<h3 style="margin-top:0">3.4 Panel de administrador</h3>
+<div class="browser">
+  <div class="bar"><i></i><i></i><i></i><div class="url">🔒 coverticket.com/admin</div></div>
+  <div class="adm">
+    <div class="side"><img src="ct_logo.png"><div class="on">📊 Resumen</div><div>🎤 Eventos</div><div>🎟 Tipos de entrada</div><div>💳 Pagos <b style="color:#ffcc1a">· 7</b></div><div>👥 Compradores</div><div>🎁 Cortesías</div><div>📷 Control de acceso</div><div>📄 Reportes</div><div>⚙️ Configuración</div></div>
+    <div class="main">
+      <div class="hd"><b>Festival Urbano Caracas 2027</b><span class="btn">+ Nuevo evento</span></div>
+      <div class="kpis">
+        <div class="kpi"><span>Entradas vendidas</span><b>1.284</b><small>▲ 112 hoy</small></div>
+        <div class="kpi"><span>Ingresos</span><b>$38.950</b><small>▲ $3.240 hoy</small></div>
+        <div class="kpi"><span>Pagos por confirmar</span><b style="color:#ffcc1a">7</b><small style="color:#9a9a9a">Bancamiga</small></div>
+        <div class="kpi"><span>Aforo vendido</span><b>64%</b><small>de 2.000</small></div>
+      </div>
+      <div class="two">
+        <div class="panel"><h5>Ventas por día <span>Últimos 14 días</span></h5>
+          <div class="chart"><i style="height:22%"></i><i style="height:30%"></i><i style="height:26%"></i><i style="height:40%"></i><i style="height:35%"></i><i style="height:48%"></i><i style="height:44%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:62%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:82%"></i><i class="y" style="height:95%"></i></div>
+          <div class="xl"><span>7 dic</span><span>14 dic</span><span>Hoy</span></div></div>
+        <div class="panel"><h5>Por tipo de entrada</h5>
+          <div class="zbar">General · 980 / 1.400<div class="tr"><i class="g" style="width:70%"></i></div></div>
+          <div class="zbar">VIP · 262 / 300<div class="tr"><i style="width:87%"></i></div></div>
+          <div class="zbar">Palco · 26 / 30<div class="tr"><i class="p" style="width:86%"></i></div></div>
+          <div class="zbar">Early Bird · 16 / 16 (agotado)<div class="tr"><i style="width:100%;background:#ef4444"></i></div></div></div>
+      </div>
+      <div class="panel" style="margin-top:10px"><h5>Pagos por confirmar <span>Ver todos →</span></h5>
+        <table class="pend"><tr><th>Comprador</th><th>Entradas</th><th>Monto</th><th>Referencia</th><th>Estado</th><th>Acción</th></tr>
+          <tr><td>María González</td><td>2 × VIP</td><td>$120,00</td><td>004815273</td><td><span class="st p">Pendiente</span></td><td><span class="mini a">Aprobar</span> <span class="mini r">Rechazar</span></td></tr>
+          <tr><td>José Pérez</td><td>4 × General</td><td>$100,00</td><td>009921455</td><td><span class="st p">Pendiente</span></td><td><span class="mini a">Aprobar</span> <span class="mini r">Rechazar</span></td></tr>
+          <tr><td>Ana Rodríguez</td><td>1 × Palco</td><td>$420,00</td><td>001173820</td><td><span class="st ok">Aprobado</span></td><td><span class="mini r">Reenviar QR</span></td></tr>
+        </table></div>
+    </div>
+  </div>
+</div>
+<p class="caption">CoverTicket tendrá su propio usuario administrador: crea eventos y tipos de entrada, aprueba pagos con un clic (y el QR sale solo por WhatsApp), ve las ventas en tiempo real, maneja cortesías y descarga reportes.</p>
+</section>
+
+<!-- ================= INVERSIÓN, PLAZOS, PAGO ================= -->
+<section class="page">
+<h2 style="margin-top:0">4. Pasos del proyecto</h2>
+<table>
+  <tr><th style="width:24%">Etapa</th><th>Qué se entrega</th><th style="width:18%">Tiempo</th></tr>
+  <tr><td>1. Arranque</td><td>Compra y configuración del dominio y del hosting. Recepción de logo, textos, fotos y datos de la cuenta Bancamiga.</td><td>1 a 2 días</td></tr>
+  <tr><td>2. Diseño</td><td>Diseño final de la portada, página de evento, pago y entrada QR para su aprobación.</td><td>Semana 1</td></tr>
+  <tr><td>3. Desarrollo</td><td>Programación de la página, compra de entradas, pagos, QR y panel de administrador.</td><td>Semanas 2 a 4</td></tr>
+  <tr><td>4. Pruebas y lanzamiento</td><td>Compras de prueba, carga del primer evento, entrega del usuario administrador y capacitación.</td><td>Semana 5</td></tr>
+</table>
+<p class="small">Tiempo estimado total: <b>4 a 5 semanas</b> desde la aprobación de la propuesta y la entrega de la información. El bot de WhatsApp, si se contrata, suma aproximadamente 1 semana.</p>
+
+<div class="sign">
+  <div><b>Dreisser</b><br>Marketing Company Dj Group</div>
+  <div><b>Cover Music Venezuel@ Producciones C.A.</b><br>RIF J-506717050</div>
+</div>
+</section>
+</body></html>

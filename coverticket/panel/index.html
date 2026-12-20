@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CoverTicket: demo del panel de administrador</title>
-<meta name="claude:search" content="Demo navegable del panel de administración de una boletería de eventos: resumen de ventas por evento, pagos verificados automáticamente con el banco y revisión manual de respaldo, lista de órdenes con filtros, eventos con zonas y precios, escáner de QR, usuarios y configuración de pagos. Fondo negro con amarillo y verde, apto para celular.">
+<meta name="claude:search" content="Demo navegable del panel de administración de una boletería de eventos: resumen de ventas por evento, pagos verificados automáticamente con el banco y revisión manual de respaldo, lista de órdenes con filtros, eventos con zonas y precios, escáner de QR, publicidad con banner rotativo, usuarios y configuración de pagos. Fondo negro con amarillo y verde, apto para celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -64,6 +64,13 @@ td{border-bottom:1px solid #1f1f23;padding:12px 14px;vertical-align:top}tr.cl{cu
 .res{margin-top:16px;padding:18px;border-radius:16px;font-weight:700}
 .live{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 16px;border:1px solid #0e5d3f;background:#08251a;border-radius:14px;font-size:15px;font-weight:600}.live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:8px;box-shadow:0 0 0 3px rgba(11,186,119,.25)}
 .why{border:1px solid #6b5a06;background:#211c06;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.adl{display:grid;gap:14px}.adr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}.adr.off .adp{filter:grayscale(1) opacity(.45)}
+.adp{padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:150px;color:#fff}.adp b{font-size:24px;line-height:1.05}.adp span{font-size:14px;opacity:.9}.adp i{font-style:normal;align-self:flex-start;margin-top:8px;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px}
+.ad-pollo{background:linear-gradient(110deg,#b91c1c,#ea580c 60%,#f59e0b)}.ad-pollo b{font-family:"Arial Black",Inter,sans-serif;text-transform:uppercase}.ad-pollo i{background:#fff;color:#b91c1c}
+.ad-joya{background:radial-gradient(circle at 85% 30%,#3a2f10,#0b0b0c 60%)}.ad-joya b{font-family:Georgia,serif;font-weight:400;color:#e9c46a}.ad-joya i{background:#e9c46a;color:#000}
+.ad-tuyo{background:repeating-linear-gradient(135deg,#141417 0 14px,#18181b 14px 28px)}.ad-tuyo i{background:var(--brand);color:#000}
+.adi{padding:18px 20px}
+@media(max-width:700px){.adr{grid-template-columns:minmax(0,1fr)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:9}.toast.on{opacity:1}
 dialog{background:var(--panel);color:#f4f4f5;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(0,0,0,.7)}
 @media(max-width:700px){.hb .pn,.who{display:none}.st{grid-template-columns:repeat(2,minmax(0,1fr))}.zr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.zr>:first-child{grid-column:1/-1}
@@ -107,7 +114,7 @@ const SET={name:"CoverTicket",c1:"#fdcc05",c2:"#0bba77",wa:"+58 412 7977116",mai
  methods:[["Transferencia bancaria","Bancamiga · 0172-0403-37-4030089330 · J-50671705-0",true],["Pago Móvil","Se activa cuando el cliente lo pida",false],["Zelle","Desactivado",false],["Binance Pay (USDT)","Desactivado",false]]};
 const app=document.getElementById("app");
 const pend=()=>ORD.filter(o=>o.status==="sub");
-function nav(cur){document.getElementById("nav").innerHTML=[["resumen","Resumen"],["pagos","Pagos"],["ordenes","Órdenes"],["eventos","Eventos"],["escaner","Escáner"],["usuarios","Usuarios"],["configuracion","Configuración"]]
+function nav(cur){document.getElementById("nav").innerHTML=[["resumen","Resumen"],["pagos","Pagos"],["ordenes","Órdenes"],["eventos","Eventos"],["escaner","Escáner"],["publicidad","Publicidad"],["usuarios","Usuarios"],["configuracion","Configuración"]]
  .map(([h,l])=>`<a href="#${h}" class="${cur===h?"on":""}">${l}${h==="pagos"&&pend().length?`<span class="pill">${pend().length}</span>`:""}</a>`).join("")}
 function ask(title,msg,okTxt,cls,reason){return new Promise(res=>{const d=document.getElementById("dlg");document.getElementById("dt").textContent=title;document.getElementById("dm").textContent=msg;const r=document.getElementById("dr");r.style.display=reason?"block":"none";r.value="";
  const ok=document.getElementById("dok");ok.textContent=okTxt;ok.className="btn "+cls;ok.onclick=()=>{d.close();res(true)};document.getElementById("dc").onclick=()=>{d.close();res(false)};d.showModal()})}
@@ -205,6 +212,36 @@ function escaner(){
  document.getElementById("s2").onclick=()=>{sr.innerHTML=`<div class="res" style="background:#2a0b0b;border:1px solid #7f1d1d;color:#f87171">✕ YA INGRESÓ<div style="color:#fff;font-weight:500;margin-top:6px">Esta entrada se usó hoy a las 9:12 p. m. en la puerta 2</div></div>`};
 }
 
+
+const ADS=[
+ {id:1,name:"Pollos Deivis",cls:"ad-pollo",title:"Pollos Deivis",text:"Pollo a la broaster y en brasa. Combos para el evento con delivery.",cta:"Pedir por WhatsApp",link:"WhatsApp +58 4XX XXX XXXX",from:"2026-12-20",to:"2027-01-20",on:true,views:12480,clicks:386,price:"Plan mensual"},
+ {id:2,name:"Joyería Cuello",cls:"ad-joya",title:"Joyería Cuello",text:"Oro, plata y piezas a la medida.",cta:"Ver catálogo",link:"instagram.com/…",from:"2026-12-20",to:"2027-02-20",on:true,views:11930,clicks:214,price:"Plan bimestral"},
+ {id:3,name:"Espacio disponible",cls:"ad-tuyo",title:"Tu negocio aquí",text:"Pregunta por los espacios publicitarios.",cta:"Quiero anunciarme",link:"WhatsApp CoverTicket",from:"—",to:"—",on:true,views:11650,clicks:41,price:"Autopromoción (negocios interesados)"}
+];
+const fd=d=>d==="—"?d:d.split("-").reverse().join("/");
+function publicidad(){
+ const act=ADS.filter(a=>a.on&&a.id!==3).length;
+ app.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h1>Publicidad</h1><p class="sub" style="margin:0">Banner rotativo arriba de la página. Vende estos espacios a negocios y controla cuándo sale cada anuncio.</p></div><button class="btn bp" id="na">+ Nuevo anuncio</button></div>
+ <div class="kpis" style="margin-top:20px"><div class="card"><span class="mut" style="font-size:15px">Anunciantes activos</span><div class="n y">${act}</div></div><div class="card"><span class="mut" style="font-size:15px">Veces mostrados (30 días)</span><div class="n">${ADS.reduce((s,a)=>s+a.views,0).toLocaleString("es-VE")}</div></div><div class="card"><span class="mut" style="font-size:15px">Clics hacia los negocios</span><div class="n g">${ADS.reduce((s,a)=>s+a.clicks,0).toLocaleString("es-VE")}</div></div></div>
+ <h2>Anuncios en el banner</h2><div class="adl">${ADS.map(a=>`<div class="card adr${a.on?"":" off"}"><div class="adp ${a.cls}"><b>${esc(a.title)}</b><span>${esc(a.text)}</span><i>${esc(a.cta)}</i></div>
+  <div class="adi"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b style="font-size:17px">${esc(a.name)}</b><button class="sw${a.on?" on":""}" data-t="${a.id}" role="switch" aria-checked="${a.on}" aria-label="Activo ${esc(a.name)}"></button></div>
+  <div class="kv" style="margin:10px 0 0"><div><small>Botón lleva a</small>${esc(a.link)}</div><div><small>Plan</small>${a.price}</div><div><small>Desde</small>${fd(a.from)}</div><div><small>Hasta</small>${fd(a.to)}</div><div><small>Mostrado</small>${a.views.toLocaleString("es-VE")} veces</div><div><small>Clics</small>${a.clicks.toLocaleString("es-VE")}${a.views?` (${(a.clicks/a.views*100).toFixed(1).replace(".",",")}%)`:""}</div></div>
+  <div class="acts" style="margin-top:12px"><button class="btn bg" data-e="${a.id}">Editar</button><span class="dim" style="align-self:center;font-size:14px">${a.on?"Se muestra en la página":"Pausado"}</span></div></div></div>`).join("")}</div>
+ <div class="card sec" id="adf" style="margin-top:18px;display:none"><h2 id="aft">Nuevo anuncio</h2><form id="adform"><div class="form">
+  <div><label for="a1">Negocio</label><input id="a1" placeholder="Ej. Pollos Deivis"></div><div><label for="a2">Imagen del banner <span class="dim">(1200 × 200 px)</span></label><input id="a2" type="file" accept="image/*" style="padding:8px"></div>
+  <div><label for="a3">El botón lleva a</label><select id="a3"><option>WhatsApp del negocio</option><option>Página web o Instagram</option></select></div><div><label for="a4">Número o link</label><input id="a4" placeholder="0414-0000000 o https://…"></div>
+  <div><label for="a5">Desde</label><input id="a5" type="date"></div><div><label for="a6">Hasta</label><input id="a6" type="date"></div>
+  <div><label for="a7">Dónde se muestra</label><select id="a7"><option>Todas las páginas</option><option>Solo la portada</option><option>Solo en un evento</option></select></div>
+  <label class="chk" style="align-self:end"><input type="checkbox" id="a8" checked> Activo</label></div>
+  <p class="dim" style="font-size:13px">Cuando llega la fecha "Hasta", el anuncio se pausa solo.</p><div class="acts"><button class="btn bp">Guardar anuncio</button><button type="button" class="btn bg" id="ac">Cancelar</button></div></form></div>`;
+ const f=document.getElementById("adf");
+ const open=a=>{f.style.display="block";document.getElementById("aft").textContent=a?"Editar: "+a.name:"Nuevo anuncio";document.getElementById("a1").value=a?a.name:"";document.getElementById("a5").value=a&&a.from!=="—"?a.from:"";document.getElementById("a6").value=a&&a.to!=="—"?a.to:"";f.scrollIntoView({behavior:"smooth"})};
+ document.getElementById("na").onclick=()=>open(null);
+ app.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>open(ADS.find(a=>a.id==b.dataset.e)));
+ document.getElementById("ac").onclick=()=>f.style.display="none";
+ document.getElementById("adform").onsubmit=e=>{e.preventDefault();f.style.display="none";toast("Anuncio guardado (demo)")};
+ app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const a=ADS.find(x=>x.id==b.dataset.t);a.on=!a.on;publicidad();toast(a.on?a.name+" activado":a.name+" pausado")});
+}
 function usuarios(){
  const U=[["Dreisser","Dueño (owner)","Acceso total"],["CoverTicket","Administrador","Eventos, pagos, órdenes y configuración"],["Portero puerta 1","Portero (checker)","Solo el escáner"],["Portero puerta 2","Portero (checker)","Solo el escáner"]];
  app.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Usuarios</h1><button class="btn bp" id="nu">+ Nuevo usuario</button></div>
@@ -234,7 +271,7 @@ function config(){
 function route(){const h=location.hash.slice(1)||"resumen";const base=h.split("-")[0];
  nav({orden:"ordenes",evento:"eventos"}[base]||base);
  if(base==="orden")orden(h.slice(6));else if(base==="evento")evento(h.slice(7));
- else({pagos,ordenes,eventos,escaner,usuarios,configuracion:config}[h]||resumen)();label();scrollTo(0,0)}
+ else({pagos,ordenes,eventos,escaner,usuarios,publicidad,configuracion:config}[h]||resumen)();label();scrollTo(0,0)}
 function label(){app.querySelectorAll("table.stack").forEach(t=>{const hs=[...t.querySelectorAll("th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.cells].forEach((c,i)=>{if(c.colSpan===1)c.dataset.l=hs[i]||""}))})}
 addEventListener("hashchange",route);route();
 }
